@@ -1,20 +1,24 @@
 class Solution {
-public: 
-     void sol(vector<int>& nums,vector<int>&ds,vector<vector<int>>&ans, int i, int n){
-        if(i>=n){
-            ans.push_back(ds);
-            return;
-        }
-        ds.push_back(nums[i]);
-        sol(nums,ds,ans,i+1,n);
-        ds.pop_back();
-        sol(nums,ds,ans,i+1,n);
-     }
+public:
+ void subset1(vector<int>& nums ,vector<vector<int>>& num2,vector<int>&ds, int n , int i){
+    if(i>n){
+        num2.push_back(ds);
+
+        return ;
+    }
+    ds.push_back(nums[i]);
+     subset1(nums,num2,ds,n,i+1);
+    ds.pop_back();
+    subset1(nums,num2,ds,n,i+1);
+
+ } 
     vector<vector<int>> subsets(vector<int>& nums) {
-        int n=nums.size();
-        vector<int>ds;
-        vector<vector<int>>ans;
-        sol(nums,ds,ans,0,n);
-        return ans;
+        int n=nums.size()-1;
+        vector<vector<int>> num2 ;
+        vector<int> ds;
+         subset1(nums ,num2,ds ,n,0);
+         return num2;
+
+        
     }
 };
